@@ -73,10 +73,11 @@ describe('with a faked gateway', function () use ($uuid): void {
         assertSentTo('refund', 'POST');
     });
 
-    it('fetches payment info via GET with id query', function () use ($uuid): void {
+    it('fetches payment info via GET with the id in the path', function () use ($uuid): void {
         Maib::payInfo($uuid);
-        Http::assertSent(static fn ($request) => str_contains($request->url(), 'pay-info?id=' . $uuid)
-            && $request->method() === 'GET');
+        Http::assertSent(static fn ($request) => str_ends_with($request->url(), '/pay-info/' . $uuid)
+            && $request->method() === 'GET'
+            && $request->body() === '');
     });
 
     it('saves a recurring card', function (): void {

@@ -63,7 +63,7 @@ class MaibClient implements MaibClientContract
         Validator::assertUuid($payId, 'id');
 
         return PaymentResult::fromResult(
-            $this->gateway->get('pay-info', ['id' => $payId], $this->tokens->accessToken())
+            $this->gateway->get('pay-info/' . $payId, token: $this->tokens->accessToken())
         );
     }
 
