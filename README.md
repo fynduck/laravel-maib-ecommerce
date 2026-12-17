@@ -101,6 +101,7 @@ $captured = Maib::complete(['payId' => $hold->payId, 'confirmAmount' => 10.25]);
 
 ```php
 $refund = Maib::refund(['payId' => $payId, 'refundAmount' => 10.25]);
+// status OK: refunded now; REVERSED: it was already refunded (maib refunds a payment once)
 ```
 
 ### Payment info
@@ -139,7 +140,7 @@ On a valid callback the package dispatches:
 
 - `Fynduck\MaibEcommerce\Events\PaymentCallbackReceived` — every callback
 - `Fynduck\MaibEcommerce\Events\PaymentSucceeded` — when status is `OK`
-- `Fynduck\MaibEcommerce\Events\PaymentFailed` — when status is `FAILED`
+- `Fynduck\MaibEcommerce\Events\PaymentFailed` — when status is `FAILED`, `DECLINED` or `TIMEOUT`
 
 Each event carries a `CallbackResult` (`$event->callback`) with a typed `PaymentResult`
 (`$event->callback->payment`) and the raw verified `result` array.

@@ -14,6 +14,8 @@ enum PaymentStatus: string
     case PENDING = 'PENDING';
     case OK = 'OK';
     case FAILED = 'FAILED';
+    case DECLINED = 'DECLINED';
+    case TIMEOUT = 'TIMEOUT';
     case REVERSED = 'REVERSED';
     case REFUNDED = 'REFUNDED';
 
@@ -22,8 +24,12 @@ enum PaymentStatus: string
         return $this === self::OK;
     }
 
+    /**
+     * Ended without being paid: failed, declined by maib, or not paid in the
+     * ten minutes maib gives its payment page.
+     */
     public function isFailed(): bool
     {
-        return $this === self::FAILED;
+        return in_array($this, [self::FAILED, self::DECLINED, self::TIMEOUT], true);
     }
 }
